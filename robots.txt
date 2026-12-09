@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cristianoexcia.github.io/mrtimtim/sitemap.xml

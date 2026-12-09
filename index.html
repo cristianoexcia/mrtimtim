@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>As Aventuras do Mr. TimTim — aventura 3D art déco para Windows</title>
+<meta name="description" content="As Aventuras do Mr. TimTim: aventura 3D de ação com visual art déco e jazz dos anos 20. Seis fases, seis chefes, dez inimigos. Baixe grátis para Windows. Criado por Cristiano Basilio.">
+<meta name="author" content="Cristiano Basilio">
+<meta name="theme-color" content="#0d0907">
+<link rel="canonical" href="https://cristianoexcia.github.io/mrtimtim/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="As Aventuras do Mr. TimTim">
+<meta property="og:title" content="As Aventuras do Mr. TimTim — aventura 3D art déco">
+<meta property="og:description" content="Os objetos da rua acordaram! Seis fases, seis chefes e jazz dos anos 20. Baixe grátis para Windows.">
+<meta property="og:url" content="https://cristianoexcia.github.io/mrtimtim/">
+<meta property="og:image" content="https://cristianoexcia.github.io/mrtimtim/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="As Aventuras do Mr. TimTim: o herói e seus inimigos sobre um palco art déco">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="As Aventuras do Mr. TimTim">
+<meta name="twitter:description" content="Aventura 3D art déco com seis fases, seis chefes e jazz dos anos 20. Grátis para Windows.">
+<meta name="twitter:image" content="https://cristianoexcia.github.io/mrtimtim/img/og.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/anton.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/montserrat-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.className+=" js"</script>
+</head>
+<body id="topo">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-fan" viewBox="0 0 120 64">
+    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+      <path d="M5 62A55 55 0 0 1 115 62"/><path d="M21 62A39 39 0 0 1 99 62"/><path d="M37 62A23 23 0 0 1 83 62"/>
+      <path d="M60 62V9M60 62 22 25M60 62 98 25M60 62 9 45M60 62 111 45"/>
+    </g>
+  </symbol>
+  <symbol id="i-zig" viewBox="0 0 240 44">
+    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter">
+      <path d="M0 40H52V32H80V24H102V16H138V24H160V32H188V40H240"/>
+      <path d="M0 43H240" opacity=".6"/>
+      <path d="M120 3l7 7-7 7-7-7z" fill="currentColor"/>
+    </g>
+  </symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path fill="currentColor" d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4L11 12.200zM5 18h14v3H5z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4l13 8-13 8z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.800-8 11-8 11z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path fill="currentColor" d="M8 3h11v14H8zM5 7h2v12h10v2H5z"/></symbol>
+</svg>
+
+<a class="skip" href="#jogo">Ir para o conteúdo</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="As Aventuras do Mr. TimTim — início">
+      <small>As Aventuras do</small><b>Mr. TimTim</b>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><span></span></button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#jogo">O jogo</a>
+      <a href="#trailer">Trailer</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#fases">Fases</a>
+      <a href="#bestiario">Inimigos</a>
+      <a href="#embreve">Em breve</a>
+      <a href="#apoie">Apoie</a>
+      <a class="btn btn--sm" href="https://github.com/cristianoexcia/mrtimtim/releases/latest" data-download>Baixar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="titulo">
+  <div class="rays" aria-hidden="true"></div>
+  <span class="flutes flutes--l" aria-hidden="true"></span><span class="flutes flutes--r" aria-hidden="true"></span>
+  <div class="wrap hero__in">
+    <svg class="fan" aria-hidden="true"><use href="#i-fan"/></svg>
+    <p class="hero__kicker">Uma aventura art déco · 1929</p>
+    <h1 id="titulo"><img src="img/logo.webp" width="1500" height="613" alt="As Aventuras do Mr. TimTim" fetchpriority="high"></h1>
+    <p class="hero__lead">Os objetos da rua acordaram de mau humor! Corra, pule e atire por seis fases de jazz, neon e chuva, e derrube um chefe gigante no fim de cada uma. Uma aventura 3D de ação com visual dos anos 20, <b>criada por Cristiano Basilio</b>.</p>
+    <div class="hero__cta">
+      <a class="btn btn--big" href="https://github.com/cristianoexcia/mrtimtim/releases/latest" data-download><svg aria-hidden="true"><use href="#i-dl"/></svg>Baixar para Windows</a>
+      <a class="btn btn--ghost btn--big" href="#trailer"><svg aria-hidden="true"><use href="#i-play"/></svg>Ver o trailer</a>
+    </div>
+    <p class="hero__meta"><span>Download gratuito</span><span>Windows 10/11 · 64 bits</span><span>Versão 1.4.0</span><span>194 MB</span></p>
+    <div class="hero__stage"><img src="img/atores.webp" width="1500" height="879" alt="Mr. TimTim cercado pelo hidrante, pela bomba e pela planta piranha, em cima de um palco dourado"></div>
+  </div>
+</section>
+
+<section class="stats" aria-label="O jogo em números">
+  <div class="wrap">
+    <ul>
+      <li><b>6</b><span>Fases</span></li>
+      <li><b>6</b><span>Chefes</span></li>
+      <li><b>10</b><span>Inimigos</span></li>
+      <li><b>5</b><span>Armas</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ O JOGO ============ -->
+<section class="section" id="jogo" aria-labelledby="h-jogo">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <svg class="fan" aria-hidden="true"><use href="#i-fan"/></svg>
+      <p class="kicker">Bem-vindo à cidade de 1929</p>
+      <h2 class="h2" id="h-jogo">O jogo</h2>
+      <div class="rule" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="about">
+      <div class="reveal">
+        <p>Quando a cidade dorme, os objetos da rua acordam: hidrantes dão soco, postes ficam mal-humorados, juke-boxes tocam jazz e viram marretas, e até as flores querem briga. No meio da confusão está <b>Mr. TimTim</b>, o herói de nariz vermelho, com um revólver na mão e muita coragem.</p>
+        <p>Corra pela rua, pule os obstáculos, desvie de carros e barris, junte moedas para comprar armas melhores e derrube o chefe do fim de cada fase para pegar a chave do portão.</p>
+        <ul class="facts">
+          <li><b>Seis fases, seis chefes.</b> Da Rua das Flores à Praça do Rei, cada fase tem clima, música e perigos próprios.</li>
+          <li><b>Dez inimigos</b> apresentados aos poucos: cada novo inimigo ganha um cartão com retrato 3D e dica.</li>
+          <li><b>Cinco armas</b> na loja, mais cartas que viram tiro EX e super tiro.</li>
+          <li><b>Visual art déco e jazz dos anos 20</b>, com teclado e mouse ou controle.</li>
+          <li><b>O mundo vai crescer:</b> a Fazenda e o Cemitério já aparecem no menu, “em breve”.</li>
+        </ul>
+      </div>
+      <div class="about__shot reveal">
+        <div class="frame frame--flat"><img src="img/gal/menu.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Menu inicial do jogo: título, crédito do autor, avisos em breve e chave PIX"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRAILER ============ -->
+<section class="section section--alt" id="trailer" aria-labelledby="h-trailer">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <svg class="fan" aria-hidden="true"><use href="#i-fan"/></svg>
+      <p class="kicker">Em movimento</p>
+      <h2 class="h2" id="h-trailer">Trailer</h2>
+      <div class="rule" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="video reveal">
+      <div class="frame">
+        <div class="video__box">
+          <video controls preload="none" playsinline poster="video/trailer-poster.webp" width="1280" height="720">
+            <source src="video/trailer-720p.mp4" type="video/mp4">
+            Seu navegador não toca vídeo. <a href="video/trailer-720p.mp4">Baixe o trailer</a>.
+          </video>
+        </div>
+      </div>
+      <div class="video-row">
+        <figure class="vclip" style="margin:0"><div class="frame frame--flat"><div class="video__box"><video controls preload="none" playsinline poster="video/clip-jazz.webp" width="1280" height="720"><source src="video/clip-jazz.mp4" type="video/mp4"></video></div></div><figcaption>Fase 2 · Avenida do Jazz</figcaption></figure>
+        <figure class="vclip" style="margin:0"><div class="frame frame--flat"><div class="video__box"><video controls preload="none" playsinline poster="video/clip-noite.webp" width="1280" height="720"><source src="video/clip-noite.mp4" type="video/mp4"></video></div></div><figcaption>Fase 4 · Cassino Noturno</figcaption></figure>
+        <figure class="vclip" style="margin:0"><div class="frame frame--flat"><div class="video__box"><video controls preload="none" playsinline poster="video/clip-rei.webp" width="1280" height="720"><source src="video/clip-rei.mp4" type="video/mp4"></video></div></div><figcaption>Fase 6 · o Hidrante Rei</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIA ============ -->
+<section class="section" id="galeria" aria-labelledby="h-galeria">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <svg class="fan" aria-hidden="true"><use href="#i-fan"/></svg>
+      <p class="kicker">Imagens do jogo e da divulgação</p>
+      <h2 class="h2" id="h-galeria">Galeria</h2>
+      <div class="rule" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrar imagens">
+      <button type="button" data-filter="all" aria-pressed="true">Tudo</button>
+      <button type="button" data-filter="fases" aria-pressed="false">Fases</button>
+      <button type="button" data-filter="chefes" aria-pressed="false">Chefes</button>
+      <button type="button" data-filter="inimigos" aria-pressed="false">Inimigos</button>
+      <button type="button" data-filter="menus" aria-pressed="false">Menus</button>
+      <button type="button" data-filter="arte" aria-pressed="false">Arte</button>
+    </div>
+    <div class="gallery reveal">
+      <figure data-cat="arte"><a href="img/gal/keyart.webp"><img src="img/gal/keyart-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Arte principal: Mr. TimTim, o hidrante, a bomba e a planta piranha sobre o palco art déco"></a><figcaption>Arte principal</figcaption></figure>
+      <figure data-cat="menus"><a href="img/gal/menu.webp"><img src="img/gal/menu-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Menu inicial do jogo, com o título, o crédito de Cristiano Basilio, os avisos em breve e a chave PIX"></a><figcaption>Menu inicial</figcaption></figure>
+      <figure data-cat="fases"><a href="img/gal/fase1.webp"><img src="img/gal/fase1-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Fase 1, Rua das Flores: o herói numa rua ao entardecer, com hidrantes e postes ao fundo"></a><figcaption>Fase 1 · Rua das Flores</figcaption></figure>
+      <figure data-cat="fases"><a href="img/gal/fase2.webp"><img src="img/gal/fase2-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Fase 2, Avenida do Jazz: o herói de costas numa avenida em tons de magenta e dourado"></a><figcaption>Fase 2 · Avenida do Jazz</figcaption></figure>
+      <figure data-cat="fases"><a href="img/gal/fase3.webp"><img src="img/gal/fase3-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Fase 3, Mercado dos Barris: o herói pulando no meio do mercado, de dia, com bandeirinhas"></a><figcaption>Fase 3 · Mercado dos Barris</figcaption></figure>
+      <figure data-cat="fases"><a href="img/gal/fase4.webp"><img src="img/gal/fase4-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Fase 4, Cassino Noturno: o herói numa rua à noite, com caixotes e placas de neon"></a><figcaption>Fase 4 · Cassino Noturno</figcaption></figure>
+      <figure data-cat="fases"><a href="img/gal/fase5.webp"><img src="img/gal/fase5-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Fase 5, Docas do Porto: o herói sob chuva, entre contêineres e neblina"></a><figcaption>Fase 5 · Docas do Porto</figcaption></figure>
+      <figure data-cat="fases"><a href="img/gal/fase6.webp"><img src="img/gal/fase6-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Fase 6, Praça do Rei: tempestade vermelha e o Hidrante Rei soltando fogo"></a><figcaption>Fase 6 · Praça do Rei</figcaption></figure>
+      <figure data-cat="menus"><a href="img/gal/levels.webp"><img src="img/gal/levels-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Tela de seleção de fase, com as abas A Cidade, A Fazenda e O Cemitério e a grade das seis fases"></a><figcaption>Seleção de fase</figcaption></figure>
+      <figure data-cat="menus"><a href="img/gal/fazenda.webp"><img src="img/gal/fazenda-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Aba A Fazenda na seleção de fase, marcada como em breve, com celeiros, espantalhos e tratores"></a><figcaption>A Fazenda · em breve</figcaption></figure>
+      <figure data-cat="inimigos"><a href="img/gal/card0.webp"><img src="img/gal/card0-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Cartão Novos Inimigos da Fase 1: hidrante, poste mal-humorado e juke-box furiosa"></a><figcaption>Novos inimigos · Fase 1</figcaption></figure>
+      <figure data-cat="inimigos"><a href="img/gal/card1.webp"><img src="img/gal/card1-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Cartão Novos Inimigos da Fase 2: cachorro bípede e Felix"></a><figcaption>Novos inimigos · Fase 2</figcaption></figure>
+      <figure data-cat="inimigos"><a href="img/gal/card2.webp"><img src="img/gal/card2-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Cartão Novos Inimigos da Fase 3: cenoura brava e flor assassina"></a><figcaption>Novos inimigos · Fase 3</figcaption></figure>
+      <figure data-cat="inimigos"><a href="img/gal/card3.webp"><img src="img/gal/card3-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Cartão Novos Inimigos da Fase 4: casinha raivosa e planta piranha"></a><figcaption>Novos inimigos · Fase 4</figcaption></figure>
+      <figure data-cat="inimigos"><a href="img/gal/card4.webp"><img src="img/gal/card4-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Cartão Novo Inimigo da Fase 5: a bomba, que cai do céu e explode"></a><figcaption>Novo inimigo · Fase 5</figcaption></figure>
+      <figure data-cat="chefes"><a href="img/gal/flora.webp"><img src="img/gal/flora-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="A chefe Dona Flora, uma flor gigante, no jardim da Fase 1"></a><figcaption>Chefe · Dona Flora</figcaption></figure>
+      <figure data-cat="chefes"><a href="img/gal/juke.webp"><img src="img/gal/juke-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="O chefe Maestro Juke, uma juke-box gigante, no palco da Fase 2"></a><figcaption>Chefe · Maestro Juke</figcaption></figure>
+      <figure data-cat="chefes"><a href="img/gal/carrot.webp"><img src="img/gal/carrot-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="O chefe General Cenoura, uma cenoura gigante, no mercado da Fase 3"></a><figcaption>Chefe · General Cenoura</figcaption></figure>
+      <figure data-cat="chefes"><a href="img/gal/felix.webp"><img src="img/gal/felix-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="O chefe Felix, o Magnata, no cassino da Fase 4"></a><figcaption>Chefe · Felix, o Magnata</figcaption></figure>
+      <figure data-cat="chefes"><a href="img/gal/farol.webp"><img src="img/gal/farol-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="O chefe Farol Furioso, um poste gigante, nas docas da Fase 5"></a><figcaption>Chefe · Farol Furioso</figcaption></figure>
+      <figure data-cat="chefes"><a href="img/gal/rei.webp"><img src="img/gal/rei-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="O Hidrante Rei, chefe final, no portão da Praça do Rei"></a><figcaption>Chefe final · Hidrante Rei</figcaption></figure>
+      <figure data-cat="chefes fases"><a href="img/gal/rei1.webp"><img src="img/gal/rei1-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="O Hidrante Rei, chefe final, soltando fogo na Praça do Rei"></a><figcaption>Hidrante Rei · tempestade</figcaption></figure>
+      <figure data-cat="chefes fases"><a href="img/gal/rei2.webp"><img src="img/gal/rei2-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="A luta contra o Hidrante Rei, vista de perto"></a><figcaption>Hidrante Rei · a luta</figcaption></figure>
+      <figure data-cat="fases"><a href="img/gal/hud4.webp"><img src="img/gal/hud4-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Jogando a Fase 4, Cassino Noturno, com a barra de vida, as cartas e as moedas na tela"></a><figcaption>Gameplay · Cassino Noturno</figcaption></figure>
+      <figure data-cat="fases"><a href="img/gal/hud5.webp"><img src="img/gal/hud5-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Jogando a Fase 5, Docas do Porto, sob chuva"></a><figcaption>Gameplay · Docas do Porto</figcaption></figure>
+      <figure data-cat="fases"><a href="img/gal/hud6.webp"><img src="img/gal/hud6-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Jogando a Fase 6, Praça do Rei, com a tempestade vermelha"></a><figcaption>Gameplay · Praça do Rei</figcaption></figure>
+      <figure data-cat="arte"><a href="img/gal/keyart2.webp"><img src="img/gal/keyart2-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Arte de divulgação: o herói de costas na Rua das Flores, com o título no alto"></a><figcaption>Arte com cenário</figcaption></figure>
+      <figure data-cat="arte fases"><a href="img/gal/hero.webp"><img src="img/gal/hero-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Mr. TimTim em close, no Mercado dos Barris"></a><figcaption>Mr. TimTim de perto</figcaption></figure>
+      <figure data-cat="arte" class="contain"><a href="img/gal/poster.webp"><img src="img/gal/poster-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Pôster vertical com o título, os personagens e o texto seis fases, seis chefes, jazz dos anos 20, para Windows"></a><figcaption>Pôster vertical</figcaption></figure>
+      <figure data-cat="arte fases" class="contain"><a href="img/gal/banner.webp"><img src="img/gal/banner-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Faixa com as seis fases do jogo lado a lado, da Rua das Flores à Praça do Rei"></a><figcaption>As seis fases</figcaption></figure>
+    </div>
+    <p class="center muted" style="margin-top:28px;font-size:1rem">Clique em uma imagem para ampliar. Use as setas do teclado para passar de uma para outra.</p>
+  </div>
+</section>
+
+<!-- ============ FASES ============ -->
+<section class="section section--alt" id="fases" aria-labelledby="h-fases">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <svg class="fan" aria-hidden="true"><use href="#i-fan"/></svg>
+      <p class="kicker">Mundos e fases</p>
+      <h2 class="h2" id="h-fases">As fases</h2>
+      <div class="rule" aria-hidden="true"><i></i></div>
+      <p class="lead">O jogo está dividido em mundos. A Cidade já está completa; a Fazenda, o Cemitério e outros vêm nas próximas versões.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Mundos do jogo">
+      <button type="button" role="tab" id="tab-cidade" aria-selected="true" aria-controls="panel-cidade">A Cidade<small>6 fases · pronta</small></button>
+      <button type="button" role="tab" id="tab-fazenda" aria-selected="false" aria-controls="panel-fazenda" tabindex="-1">A Fazenda<small>em breve</small></button>
+      <button type="button" role="tab" id="tab-cemiterio" aria-selected="false" aria-controls="panel-cemiterio" tabindex="-1">O Cemitério<small>em breve</small></button>
+    </div>
+
+    <div role="tabpanel" id="panel-cidade" class="panel" aria-labelledby="tab-cidade">
+      <p class="world-blurb">Os objetos da rua acordaram de mau humor. Seis fases, seis chefes: do hidrante ao Hidrante Rei.</p>
+      <div class="levels">
+        <article class="level frame frame--flat reveal">
+          <figure><img src="img/gal/fase1-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Fase 1: Rua das Flores"><figcaption><small>Fase 1 · 160 m</small><b>Rua das Flores</b></figcaption></figure>
+          <div class="level__body">
+            <p>Entardecer, feira com bancas, poço e carros nos cruzamentos. O fim da rua é um jardim, onde a chefe espera.</p>
+            <dl><dt>Chefe</dt><dd>Dona Flora</dd><dt>Novos</dt><dd>Hidrante, Poste Mal-Humorado, Juke-Box Furiosa</dd></dl>
+          </div>
+        </article>
+        <article class="level frame frame--flat reveal">
+          <figure><img src="img/gal/fase2-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Fase 2: Avenida do Jazz"><figcaption><small>Fase 2 · 170 m</small><b>Avenida do Jazz</b></figcaption></figure>
+          <div class="level__body">
+            <p>Hora dourada em magenta, neon e fios de lâmpadas. Vapor nos bueiros, juke-boxes por todo lado e um palco no fim da avenida.</p>
+            <dl><dt>Chefe</dt><dd>Maestro Juke</dd><dt>Novos</dt><dd>Cachorro Bípede, Felix</dd></dl>
+          </div>
+        </article>
+        <article class="level frame frame--flat reveal">
+          <figure><img src="img/gal/fase3-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Fase 3: Mercado dos Barris"><figcaption><small>Fase 3 · 175 m</small><b>Mercado dos Barris</b></figcaption></figure>
+          <div class="level__body">
+            <p>Meio-dia de bandeirinhas e toldos, com barris rolando rua abaixo e o poço do mercado.</p>
+            <dl><dt>Chefe</dt><dd>General Cenoura</dd><dt>Novos</dt><dd>Cenoura Brava, Flor Assassina</dd></dl>
+          </div>
+        </article>
+        <article class="level frame frame--flat reveal">
+          <figure><img src="img/gal/fase4-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Fase 4: Cassino Noturno"><figcaption><small>Fase 4 · 175 m</small><b>Cassino Noturno</b></figcaption></figure>
+          <div class="level__body">
+            <p>Noite de lua, neon e azar: choques elétricos no asfalto e tapete vermelho com braseiros até o salão.</p>
+            <dl><dt>Chefe</dt><dd>Felix, o Magnata</dd><dt>Novos</dt><dd>Casinha Raivosa, Planta Piranha</dd></dl>
+          </div>
+        </article>
+        <article class="level frame frame--flat reveal">
+          <figure><img src="img/gal/fase5-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Fase 5: Docas do Porto"><figcaption><small>Fase 5 · 180 m</small><b>Docas do Porto</b></figcaption></figure>
+          <div class="level__body">
+            <p>Madrugada de chuva e neblina. Contêineres fecham a rua em corredores e guindastes largam caixotes (uma marca vermelha no chão avisa).</p>
+            <dl><dt>Chefe</dt><dd>Farol Furioso</dd><dt>Novos</dt><dd>Bomba</dd></dl>
+          </div>
+        </article>
+        <article class="level frame frame--flat reveal">
+          <figure><img src="img/gal/fase6-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Fase 6: Praça do Rei"><figcaption><small>Fase 6 · 180 m</small><b>Praça do Rei</b></figcaption></figure>
+          <div class="level__body">
+            <p>Tempestade vermelha com relâmpagos. Carros, barris, fogo, choques e guindaste ao mesmo tempo, até o chefe final.</p>
+            <dl><dt>Chefe</dt><dd>Hidrante Rei</dd><dt>Novos</dt><dd>Todos juntos</dd></dl>
+          </div>
+        </article>
+      </div>
+      <div class="strip reveal"><img src="img/gal/banner.webp" width="2000" height="562" loading="lazy" decoding="async" alt="As seis fases do jogo lado a lado, da Rua das Flores à Praça do Rei"></div>
+    </div>
+
+    <div role="tabpanel" id="panel-fazenda" class="panel" aria-labelledby="tab-fazenda" hidden>
+      <div class="frame soon center">
+        <span class="badge badge--soon">Em breve</span>
+        <p class="big" style="margin-top:14px">A Fazenda</p>
+        <p class="muted" style="margin:10px auto 0;max-width:620px">O campo também acordou. Novos cenários, novos inimigos e novos chefes chegam em uma próxima versão.</p>
+        <ul>
+          <li>Celeiros, cercas e plantações</li>
+          <li>Espantalhos, galinhas e tratores raivosos</li>
+          <li>Um chefe por fase, como na Cidade</li>
+        </ul>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="panel-cemiterio" class="panel" aria-labelledby="tab-cemiterio" hidden>
+      <div class="frame soon center">
+        <span class="badge badge--soon">Em breve</span>
+        <p class="big" style="margin-top:14px">O Cemitério</p>
+        <p class="muted" style="margin:10px auto 0;max-width:620px">Quando a noite cai, até as lápides levantam. Em breve, em uma próxima versão.</p>
+        <ul>
+          <li>Neblina, lápides e criptas</li>
+          <li>Fantasmas, caixões e abóboras malvadas</li>
+          <li>Um chefe por fase, como na Cidade</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INIMIGOS, CHEFES, ARMAS ============ -->
+<section class="section" id="bestiario" aria-labelledby="h-bestiario">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <svg class="fan" aria-hidden="true"><use href="#i-fan"/></svg>
+      <p class="kicker">Conheça a turma</p>
+      <h2 class="h2" id="h-bestiario">Inimigos e chefes</h2>
+      <div class="rule" aria-hidden="true"><i></i></div>
+    </div>
+
+    <h3 class="h3 sub-h reveal">Os 10 inimigos</h3>
+    <div class="grid-cards reveal">
+      <article class="mon">
+        <figure><img src="img/mon/hydrant.webp" width="480" height="480" loading="lazy" decoding="async" alt="Hidrante, inimigo do jogo"></figure>
+        <div class="mon__body"><span class="tag">A partir da Fase 1</span><h3>Hidrante</h3><p>Dorme na calçada e acorda quando você chega perto. Soca de perto: atire de longe!</p></div>
+      </article>
+      <article class="mon">
+        <figure><img src="img/mon/lamp.webp" width="480" height="480" loading="lazy" decoding="async" alt="Poste Mal-Humorado, inimigo do jogo"></figure>
+        <div class="mon__body"><span class="tag">A partir da Fase 1</span><h3>Poste Mal-Humorado</h3><p>Alto e lento, com um alcance enorme. Aguenta 3 tiros: não deixe ele chegar.</p></div>
+      </article>
+      <article class="mon">
+        <figure><img src="img/mon/jukebox.webp" width="480" height="480" loading="lazy" decoding="async" alt="Juke-Box Furiosa, inimigo do jogo"></figure>
+        <div class="mon__body"><span class="tag">A partir da Fase 1</span><h3>Juke-Box Furiosa</h3><p>Toca música enquanto dorme. Quando acorda, o som vira soco. Mantenha distância.</p></div>
+      </article>
+      <article class="mon">
+        <figure><img src="img/mon/dog.webp" width="480" height="480" loading="lazy" decoding="async" alt="Cachorro Bípede, inimigo do jogo"></figure>
+        <div class="mon__body"><span class="tag">A partir da Fase 2</span><h3>Cachorro Bípede</h3><p>Já nasce acordado e corre direto em você. Seja rápido no gatilho.</p></div>
+      </article>
+      <article class="mon">
+        <figure><img src="img/mon/felix.webp" width="480" height="480" loading="lazy" decoding="async" alt="Felix, inimigo do jogo"></figure>
+        <div class="mon__body"><span class="tag">A partir da Fase 2</span><h3>Felix</h3><p>O gato mais veloz da rua. Corre em zigue-zague de ataque: não pare de se mexer.</p></div>
+      </article>
+      <article class="mon">
+        <figure><img src="img/mon/carrot.webp" width="480" height="480" loading="lazy" decoding="async" alt="Cenoura Brava, inimigo do jogo"></figure>
+        <div class="mon__body"><span class="tag">A partir da Fase 3</span><h3>Cenoura Brava</h3><p>Soldado da horta. Resistente (3 tiros) e marcha reto na sua direção.</p></div>
+      </article>
+      <article class="mon">
+        <figure><img src="img/mon/flower.webp" width="480" height="480" loading="lazy" decoding="async" alt="Flor Assassina, inimigo do jogo"></figure>
+        <div class="mon__body"><span class="tag">A partir da Fase 3</span><h3>Flor Assassina</h3><p>Frágil (1 tiro), mas vem em fileiras. Limpe a fila antes de avançar.</p></div>
+      </article>
+      <article class="mon">
+        <figure><img src="img/mon/doghouse.webp" width="480" height="480" loading="lazy" decoding="async" alt="Casinha Raivosa, inimigo do jogo"></figure>
+        <div class="mon__body"><span class="tag">A partir da Fase 4</span><h3>Casinha Raivosa</h3><p>Pesada e teimosa: aguenta 3 tiros e investe rápido. Pule para desviar.</p></div>
+      </article>
+      <article class="mon">
+        <figure><img src="img/mon/plant.webp" width="480" height="480" loading="lazy" decoding="async" alt="Planta Piranha, inimigo do jogo"></figure>
+        <div class="mon__body"><span class="tag">A partir da Fase 4</span><h3>Planta Piranha</h3><p>Presa ao vaso, mas morde forte quem chegar perto. Atire de longe ou passe correndo.</p></div>
+      </article>
+      <article class="mon">
+        <figure><img src="img/mon/bomb.webp" width="480" height="480" loading="lazy" decoding="async" alt="Bomba, inimigo do jogo"></figure>
+        <div class="mon__body"><span class="tag">A partir da Fase 5</span><h3>Bomba</h3><p>Cai do céu, corre atrás de você e EXPLODE! Atire nela de longe: a explosão fere quem estiver perto.</p></div>
+      </article>
+    </div>
+
+    <h3 class="h3 sub-h reveal">Os 6 chefes</h3>
+    <p class="center muted reveal" style="max-width:760px;margin:-8px auto 26px;font-size:1.08rem">Cada chefe tem barra de vida, ataques avisados por um brilho vermelho (pisão, leque de tiros e investida) e chama reforços quando a vida passa de 66% e de 33%.</p>
+    <div class="grid-cards reveal" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+      <article class="mon mon--boss">
+        <figure><img src="img/gal/flora-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Dona Flora, chefe da Fase 1"></figure>
+        <div class="mon__body"><span class="tag">Chefe da Fase 1</span><h3>Dona Flora</h3><p>Uma flor gigante, chefe da Rua das Flores. Ataca com leque de tiros e pisão.</p></div>
+      </article>
+      <article class="mon mon--boss">
+        <figure><img src="img/gal/juke-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Maestro Juke, chefe da Fase 2"></figure>
+        <div class="mon__body"><span class="tag">Chefe da Fase 2</span><h3>Maestro Juke</h3><p>A juke-box gigante da Avenida do Jazz. Leque de tiros e pisão, no ritmo da música.</p></div>
+      </article>
+      <article class="mon mon--boss">
+        <figure><img src="img/gal/carrot-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="General Cenoura, chefe da Fase 3"></figure>
+        <div class="mon__body"><span class="tag">Chefe da Fase 3</span><h3>General Cenoura</h3><p>O comandante da horta, no Mercado dos Barris. Investidas e pisão.</p></div>
+      </article>
+      <article class="mon mon--boss">
+        <figure><img src="img/gal/felix-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Felix, o Magnata, chefe da Fase 4"></figure>
+        <div class="mon__body"><span class="tag">Chefe da Fase 4</span><h3>Felix, o Magnata</h3><p>O gato do cassino. Leque de tiros, investidas e ainda chama outros gatos.</p></div>
+      </article>
+      <article class="mon mon--boss">
+        <figure><img src="img/gal/farol-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Farol Furioso, chefe da Fase 5"></figure>
+        <div class="mon__body"><span class="tag">Chefe da Fase 5</span><h3>Farol Furioso</h3><p>Um poste gigante nas Docas do Porto, com os três ataques: pisão, leque e investida.</p></div>
+      </article>
+      <article class="mon mon--boss">
+        <figure><img src="img/gal/rei-t.webp" width="800" height="450" loading="lazy" decoding="async" alt="Hidrante Rei, chefe da Fase 6"></figure>
+        <div class="mon__body"><span class="tag">Chefe da Fase 6</span><h3>Hidrante Rei</h3><p>O chefe final, na Praça do Rei. O maior, o mais forte e o mais bravo de todos.</p></div>
+      </article>
+    </div>
+
+    <h3 class="h3 sub-h reveal">As armas</h3>
+    <ul class="weapons reveal">
+      <li><b>Revólver Cartola</b><span>Já vem com você</span></li>
+      <li><b>Espalhafato</b><span>5 moedas</span></li>
+      <li><b>Metralha Tommy</b><span>8 moedas</span></li>
+      <li><b>Caçador Teleguiado</b><span>11 moedas</span></li>
+      <li><b>Canhão Charleston</b><span>14 moedas</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CONTROLES ============ -->
+<section class="section section--alt" id="controles" aria-labelledby="h-controles">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <svg class="fan" aria-hidden="true"><use href="#i-fan"/></svg>
+      <p class="kicker">Teclado, mouse ou controle</p>
+      <h2 class="h2" id="h-controles">Controles</h2>
+      <div class="rule" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="controls reveal">
+      <div class="frame">
+        <h3 class="h3">Teclado e mouse</h3>
+        <table class="keys">
+          <tr><th>Mover</th><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td></tr>
+          <tr><th>Câmera</th><td>Mouse · <kbd>[</kbd><kbd>]</kbd></td></tr>
+          <tr><th>Pular</th><td><kbd>Espaço</kbd></td></tr>
+          <tr><th>Atirar</th><td>Botão esquerdo · <kbd>J</kbd></td></tr>
+          <tr><th>Tiro EX (1 carta)</th><td>Botão direito · <kbd>K</kbd></td></tr>
+          <tr><th>Super (5 cartas)</th><td><kbd>F</kbd> · <kbd>L</kbd></td></tr>
+          <tr><th>Trocar arma</th><td><kbd>Q</kbd> · <kbd>E</kbd></td></tr>
+          <tr><th>Recentrar câmera</th><td><kbd>C</kbd></td></tr>
+          <tr><th>Pausa</th><td><kbd>Esc</kbd> · <kbd>P</kbd></td></tr>
+          <tr><th>Mostrar FPS</th><td><kbd>F3</kbd></td></tr>
+        </table>
+      </div>
+      <div class="frame">
+        <h3 class="h3">Controle (PlayStation)</h3>
+        <table class="keys">
+          <tr><th>Mover</th><td>Analógico esquerdo</td></tr>
+          <tr><th>Câmera</th><td>Analógico direito</td></tr>
+          <tr><th>Pular</th><td>X</td></tr>
+          <tr><th>Atirar</th><td>Quadrado · R2</td></tr>
+          <tr><th>Tiro EX (1 carta)</th><td>Círculo · L2</td></tr>
+          <tr><th>Super (5 cartas)</th><td>Triângulo</td></tr>
+          <tr><th>Trocar arma</th><td>L1 · R1</td></tr>
+          <tr><th>Recentrar câmera</th><td>R3</td></tr>
+          <tr><th>Pausa</th><td>Start</td></tr>
+          <tr><th>Menus</th><td>D-pad ou analógico · X confirma · O volta · L1/R1 trocam de mundo</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BAIXAR ============ -->
+<section class="section" id="baixar" aria-labelledby="h-baixar">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <svg class="fan" aria-hidden="true"><use href="#i-fan"/></svg>
+      <p class="kicker">Grátis para Windows</p>
+      <h2 class="h2" id="h-baixar">Baixar o jogo</h2>
+      <div class="rule" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="download reveal">
+      <div class="frame">
+        <p class="download__ver">Versão 1.4.0 · dezembro de 2026</p>
+        <p class="download__name">Instalador para Windows</p>
+        <div class="download__cta">
+          <a class="btn btn--big" href="https://github.com/cristianoexcia/mrtimtim/releases/latest" data-download><svg aria-hidden="true"><use href="#i-dl"/></svg>Baixar o instalador (.exe)</a>
+        </div>
+        <ul class="download__info">
+          <li>Windows 10/11 · 64 bits</li>
+          <li>194 MB</li>
+          <li>Não pede administrador</li>
+          <li>Tudo embutido</li>
+        </ul>
+        <p class="download__warn" role="note"><b>Aviso para quem administra o site:</b> o link de download ainda não foi configurado. Siga o passo a passo do arquivo <code>COMO-PUBLICAR.md</code> (criar a Release no GitHub) ou preencha <code>downloadUrl</code> em <code>js/config.js</code>.</p>
+
+        <ol class="steps">
+          <li><b>Baixe.</b> Clique no botão e salve o arquivo <i>AsAventurasDoMrTimTim-Setup.exe</i>.</li>
+          <li><b>Abra o instalador.</b> Dê dois cliques. Se o Windows avisar “O Windows protegeu o computador”, clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>: o instalador ainda não tem assinatura digital.</li>
+          <li><b>Jogue.</b> Escolha a pasta, marque os atalhos e clique em <b>Instalar</b>. Quer só experimentar? Use <b>Jogar sem instalar</b>.</li>
+        </ol>
+
+        <details class="more">
+          <summary>Novidades da versão 1.4.0</summary>
+          <div>
+            <ul>
+              <li>Novo nome: <b>As Aventuras do Mr. TimTim</b> (antes “Rua Viva”). O jogo em si não mudou.</li>
+              <li>Menu inicial novo, com o crédito do autor, os avisos “em breve” e o campo de apoio com PIX (botão <b>Copiar PIX</b>, que também funciona pelo controle).</li>
+              <li>Novo ícone, janela e instalador com o nome novo.</li>
+              <li>Seu progresso (moedas, armas, fases liberadas, notas) é copiado da versão “Rua Viva”, se existir.</li>
+            </ul>
+          </div>
+        </details>
+        <details class="more">
+          <summary>Já tinha o “Rua Viva”?</summary>
+          <div>O nome mudou, então o jogo novo é instalado <b>ao lado</b> do antigo (outra pasta, outro atalho). Instale o novo, abra uma vez (ele copia o seu progresso) e depois desinstale o “Rua Viva” em Configurações → Aplicativos instalados.</div>
+        </details>
+        <details class="more">
+          <summary>Dicas de desempenho</summary>
+          <div>O jogo escolhe a qualidade gráfica sozinho na primeira vez (placa dedicada = média, integrada = baixa). Você pode trocar em <b>Opções → Qualidade gráfica</b>, e a <b>resolução dinâmica</b> ajuda a manter os 60 FPS. Em notebook com duas placas de vídeo, confira em <b>Configurações do Windows → Sistema → Tela → Elementos gráficos</b> se o jogo está usando a placa dedicada. A tecla <b>F3</b> mostra FPS e a placa em uso.</div>
+        </details>
+
+        <div class="hash">
+          <small>Confira o arquivo (SHA-256)</small>
+          <code id="sha">81d8d76c56feeabdcead58ce9d069842a2735a29906a8b42227190156ffde8dc</code>
+          <p class="muted" style="margin:8px 0 0;font-size:.95rem">No PowerShell: <code style="display:inline;padding:1px 6px;font-size:.78rem;user-select:all">Get-FileHash .\AsAventurasDoMrTimTim-Setup.exe</code></p>
+        </div>
+        <p class="muted" style="margin:22px 0 0;font-size:1rem"><a href="https://github.com/cristianoexcia/mrtimtim/releases" data-releases>Ver todas as versões</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EM BREVE ============ -->
+<section class="section section--alt" id="embreve" aria-labelledby="h-embreve">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <svg class="fan" aria-hidden="true"><use href="#i-fan"/></svg>
+      <p class="kicker">O que vem por aí</p>
+      <h2 class="h2" id="h-embreve">Em breve</h2>
+      <div class="rule" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="coming">
+      <article class="frame reveal">
+        <div class="ticket">
+          <span class="badge badge--soon">Em breve</span>
+          <h3>Download dos modelos dos personagens e assets do jogo</h3>
+          <p>Em breve você poderá baixar aqui os modelos 3D dos personagens e os assets usados no jogo. As condições de uso serão publicadas junto com os arquivos.</p>
+          <ul>
+            <li>Modelos 3D dos personagens</li>
+            <li>Assets do jogo</li>
+          </ul>
+          <div class="actions"><a class="btn btn--ghost btn--sm" href="#" data-notify>Quero ser avisado</a></div>
+        </div>
+      </article>
+      <article class="frame reveal">
+        <div class="ticket">
+          <span class="badge badge--soon">Em breve · aulas pagas</span>
+          <h3>Aulas: como o jogo foi feito, a ideia e o curso de Godot e Blender</h3>
+          <p>O passo a passo de como o jogo nasceu, da ideia à versão que você baixa hoje, e um curso completo para você criar o seu próprio jogo.</p>
+          <ul>
+            <li>A ideia e como o jogo foi feito, passo a passo</li>
+            <li>Curso de Godot, o motor do jogo</li>
+            <li>Curso de Blender, para modelar personagens e cenários</li>
+          </ul>
+          <p class="tag">Link das aulas em breve nesta página</p>
+          <div class="actions"><a class="btn btn--ghost btn--sm" href="#" data-notify>Quero ser avisado</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APOIE ============ -->
+<section class="section" id="apoie" aria-labelledby="h-apoie">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <svg class="fan" aria-hidden="true"><use href="#i-fan"/></svg>
+      <p class="kicker">Ajude o jogo a crescer</p>
+      <h2 class="h2" id="h-apoie">Apoie o jogo</h2>
+      <div class="rule" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="donate reveal">
+      <div class="frame">
+        <div>
+          <p style="margin:0">O jogo é gratuito. Se você gostou, uma doação ajuda a <b>melhorar o jogo</b>, criar as próximas fases (a fazenda, o cemitério e mais) e produzir as aulas. Qualquer valor ajuda. Obrigado!</p>
+          <div class="pix">
+            <div class="pix__key"><small>Chave PIX</small><code id="pix-key">00338016902</code></div>
+            <button class="btn" type="button" data-copy="00338016902" data-live="copied"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copiar chave</button>
+          </div>
+          <p class="copied" id="copied" role="status" aria-live="polite"></p>
+          <p class="muted" style="margin:0;font-size:1rem">No app do seu banco: <b>PIX → Pagar → Pix com chave</b> → cole a chave. A mesma chave está no menu inicial do jogo (botão <b>Copiar PIX</b>).</p>
+        </div>
+        <div class="qr" id="pix-qr"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <svg class="zig" aria-hidden="true"><use href="#i-zig"/></svg>
+    <a class="brand" href="#topo"><small>As Aventuras do</small><b>Mr. TimTim</b></a>
+    <p class="credit">Criado por Cristiano Basilio</p>
+    <nav aria-label="Rodapé">
+      <a href="#baixar">Baixar</a>
+      <a href="#trailer">Trailer</a>
+      <a href="#embreve">Em breve</a>
+      <a href="#apoie">Apoie</a>
+      <a href="#" data-repo>GitHub</a>
+      <a href="#topo">Voltar ao topo</a>
+    </nav>
+    <p>© <span data-year>2026</span> Cristiano Basilio.</p>
+    <small>Jogo independente feito com o Godot Engine (licença MIT). Fontes do site: Anton, Montserrat e Cardo (SIL Open Font License; veja a pasta <i>fonts/ofl</i>).</small>
+  </div>
+</footer>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+  <button class="lb-close" type="button" aria-label="Fechar">×</button>
+  <button class="lb-prev" type="button" aria-label="Imagem anterior">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" type="button" aria-label="Próxima imagem">›</button>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

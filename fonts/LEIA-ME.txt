@@ -1,0 +1,6 @@
+Fontes do site (todas com a licença SIL Open Font License 1.1; o texto completo está na pasta "ofl"):
+  - Anton        (c) The Anton Project Authors
+  - Montserrat   (c) The Montserrat Project Authors
+  - Cardo        (c) David J. Perry
+Os arquivos .woff são recortes (subconjunto latino) das fontes originais, feitos só para deixar o site mais leve.
+O título do jogo nas imagens usa a fonte do próprio jogo (veja o LICENCAS.txt que acompanha o instalador).

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0907">
+<title>Página não encontrada — As Aventuras do Mr. TimTim</title>
+<style>
+  html,body{height:100%;margin:0}
+  body{display:grid;place-items:center;padding:24px;box-sizing:border-box;color:#f5ebcc;background:#0d0907;
+    background-image:repeating-conic-gradient(from -90deg at 50% 100%,rgba(237,194,82,.10) 0 5deg,rgba(237,194,82,0) 5deg 10deg),radial-gradient(ellipse 100% 70% at 50% 100%,#3a2610,#0d0907 70%);
+    font:19px/1.6 Georgia,"Times New Roman",serif}
+  .box{max-width:620px;text-align:center;padding:44px 34px;border:2px solid #edc252;outline:1px solid #9e7324;outline-offset:6px;background:rgba(13,9,7,.88)}
+  .k{margin:0 0 6px;font:700 12px/1 "Segoe UI",Arial,sans-serif;letter-spacing:.4em;text-transform:uppercase;color:#edc252}
+  .n{margin:0;font:400 clamp(76px,22vw,150px)/1 Impact,"Arial Narrow",sans-serif;letter-spacing:.06em;color:#edc252;text-shadow:0 4px 0 #5f4416}
+  h1{margin:6px 0 14px;font:400 clamp(24px,5vw,34px)/1.1 Impact,"Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ffe896}
+  p{margin:0 0 24px;color:#cdbf94}
+  a{display:inline-block;padding:15px 30px;font:700 13px/1 "Segoe UI",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:#1a1006;background:linear-gradient(180deg,#fff0b0,#edc252 55%,#b27c20)}
+  a:hover{filter:brightness(1.12)}
+  a:focus-visible{outline:3px solid #ffe896;outline-offset:3px}
+</style>
+</head>
+<body>
+<main class="box">
+  <p class="k">As Aventuras do Mr. TimTim</p>
+  <p class="n">404</p>
+  <h1>Página não encontrada</h1>
+  <p>Parece que este caminho se perdeu nas ruas da cidade. Volte ao início para baixar o jogo, ver o trailer e conhecer as fases.</p>
+  <a id="home" href="/mrtimtim/">Voltar ao início</a>
+</main>
+<script>
+/* Se o endereço ainda não foi definido (veja COMO-PUBLICAR.md), tenta descobrir o início do site pelo endereço atual. */
+(function () {
+  var a = document.getElementById("home");
+  if (a.getAttribute("href").indexOf("SEU-REPOSITORIO") === -1) return;
+  var seg = location.pathname.split("/").filter(Boolean)[0];
+  a.href = (/\.github\.io$/i.test(location.hostname) && seg && seg.indexOf(".") === -1) ? "/" + seg + "/" : "/";
+})();
+</script>
+</body>
+</html>
