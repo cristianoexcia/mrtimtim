@@ -17,11 +17,16 @@
   }
   var repo = githubRepo();
   var dl = cfg.downloadUrl || (repo ? "https://github.com/" + repo + "/releases/latest/download/" + encodeURIComponent(cfg.assetName || "") : "");
+  var external = /^https?:\/\/(drive\.google\.com|drive\.usercontent\.google\.com|docs\.google\.com)\//.test(dl);
   $$("[data-download]").forEach(function (a) {
     a.href = dl || "#baixar";
+    if (external) { a.target = "_blank"; a.rel = "noopener"; }   // a pagina de aviso do Drive abre em outra aba
   });
+  $$("[data-drive-note]").forEach(function (n) { if (external) n.classList.add("show"); });
   if (!dl) { var warn = $(".download__warn"); if (warn) warn.classList.add("show"); }
-  $$("[data-releases]").forEach(function (a) { if (repo) a.href = "https://github.com/" + repo + "/releases"; else a.hidden = true; });
+  $$("[data-releases]").forEach(function (a) {
+    if (repo && !cfg.downloadUrl) a.href = "https://github.com/" + repo + "/releases"; else (a.parentNode || a).hidden = true;
+  });
   $$("[data-repo]").forEach(function (a) { if (repo) a.href = "https://github.com/" + repo; else a.hidden = true; });
   $$("[data-notify]").forEach(function (a) { if (cfg.notifyUrl) { a.href = cfg.notifyUrl; a.classList.add("show"); } });
   $$("[data-year]").forEach(function (e) { e.textContent = new Date().getFullYear(); });

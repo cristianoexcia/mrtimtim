@@ -8,8 +8,9 @@ window.MT_CONFIG = {
      Só preencha se usar domínio próprio (ex.: "cristiano/mr-timtim"). */
   repo: "",
 
-  /* Se preencher, este link vale para todos os botões de download (ex.: Google Drive, itch.io...). */
-  downloadUrl: "",
+  /* Link de download (vale para todos os botões). Hoje aponta para o instalador no Google Drive.
+     Para usar uma Release do GitHub no lugar, deixe vazio ("") e anexe o instalador na Release com o nome de "assetName". */
+  downloadUrl: "https://drive.google.com/uc?export=download&id=1en1BPgayrQZF9zXoDMH-lTE3QW12GI-y",
 
   /* Opcional — botão "Quero ser avisado" nas áreas EM BREVE. Vazio = o botão fica escondido.
      Ex.: "mailto:voce@email.com?subject=Quero%20ser%20avisado" ou "https://wa.me/5511999999999" */
